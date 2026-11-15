@@ -1,30 +1,66 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="da" class="no-js">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ameba — Crafting & Preserving Timber Architecture, Sculpture & Design</title>
-  <meta name="description" content="Denmark-based master craftsman Arturs Mazurs blends structural engineering with wood conservation to build and restore timber structures that stand the test of time. Sjælland & international." />
+  <title>Ameba Restaurering — Træhåndværk &amp; konservering · Sjælland, Danmark</title>
+  <meta name="description" content="Håndværksmester Arturs Mazurs bygger og restaurerer træarkitektur, skulptur og design på Sjælland — tålmodigt, solidt og bygget til at holde." />
+  <link rel="canonical" href="https://ameba.dk/" />
+  <link rel="alternate" hreflang="da" href="https://ameba.dk/" />
+  <link rel="alternate" hreflang="en" href="https://ameba.dk/en.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ameba.dk/" />
+  <meta name="theme-color" content="#F4EEE3" />
+  <link rel="icon" href="images/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="images/logo-black.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ameba Restaurering" />
+  <meta property="og:title" content="Ameba — Træhåndværk &amp; konservering" />
+  <meta property="og:description" content="Håndværksmester Arturs Mazurs bygger og restaurerer træarkitektur, skulptur og design på Sjælland." />
+  <meta property="og:url" content="https://ameba.dk/" />
+  <meta property="og:locale" content="da_DK" />
+  <meta property="og:image" content="https://ameba.dk/images/logo-black.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Ameba — Træhåndværk &amp; konservering" />
+  <meta name="twitter:description" content="Håndværksmester Arturs Mazurs bygger og restaurerer træarkitektur, skulptur og design på Sjælland." />
+  <meta name="twitter:image" content="https://ameba.dk/images/logo-black.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..560&family=Hanken+Grotesk:wght@300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261022" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Ameba Restaurering",
+    "description": "Træhåndværk og konservering — bygger og bevarer træarkitektur, skulptur og design.",
+    "url": "https://ameba.dk/",
+    "email": "info@ameba.dk",
+    "telephone": "+4530123456",
+    "image": "https://ameba.dk/images/logo-black.png",
+    "areaServed": "Sjælland, Danmark",
+    "inLanguage": "da",
+    "founder": { "@type": "Person", "name": "Arturs Mazurs", "jobTitle": "Håndværksmester, specialist i trækonservering" },
+    "openingHours": "Mo-Fr 09:00-16:00"
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Spring til indhold</a>
   <div class="grain" aria-hidden="true"></div>
   <div class="sheet" aria-hidden="true"><span class="mark tl"></span><span class="mark tr"></span><span class="mark bl"></span><span class="mark br"></span></div>
 
   <header class="site-header" data-header>
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="Ameba — Restaurering, home">
-        <img class="brand-logo" src="images/logo-black.png" alt="Ameba — Restaurering" />
+      <a class="brand" href="index.html" aria-label="Ameba — Restaurering, forside">
+        <img class="brand-logo" src="images/logo-black.png" alt="Ameba — Restaurering" width="333" height="230" decoding="async" />
       </a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle menu" data-nav-toggle><span class="bar"></span></button>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Åbn/luk menu" data-nav-toggle><span class="bar"></span></button>
       <nav class="primary-nav" id="primary-nav" data-nav>
-        <a href="index.html" class="is-active" aria-current="page">Home</a>
-        <a href="services.html">Services</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+        <a href="index.html" class="is-active" aria-current="page">Hjem</a>
+        <a href="services.html">Ydelser</a>
+        <a href="about.html">Om</a>
+        <a href="contact.html">Kontakt</a>
+        <a class="nav-lang" href="en.html" lang="en" hreflang="en" aria-label="English version">EN</a>
         <span class="nav-locale">Sjælland · DK</span>
       </nav>
     </div>
@@ -32,24 +68,36 @@
 
   <!-- Fixed background video across Philosophy + About (toggled by JS, released before Services) -->
   <div class="home-bg" data-home-bg aria-hidden="true">
-    <video data-ambient loop muted playsinline preload="metadata" src="videos/ameba_5_v1.mp4#t=0.1"></video>
+    <video data-ambient loop muted playsinline preload="none" src="videos/ameba_5_v1.mp4"></video>
   </div>
 
-  <main>
+  <main id="main">
     <!-- HERO -->
     <section class="hero">
-      <video class="hero-video" data-ambient loop muted playsinline preload="metadata" src="videos/HeroVideo.mp4#t=0.1"></video>
-      <div class="hero-overlay"></div>
+      <video class="hero-video" data-ambient loop muted playsinline preload="metadata" aria-hidden="true" src="videos/ameba_main_v2.mp4#t=0.1"></video>
+
       <div class="hero-centered">
         <div class="hero-content">
-          <span class="eyebrow hero-eyebrow" data-reveal><span class="tick"></span>Timber Craft &amp; Conservation — Sjælland, DK</span>
-          <h1 class="hero-title" data-reveal style="--d:.1s">Crafting and Preserving Timber Architecture, Sculpture, and Design.</h1>
-          <p class="hero-sub" data-reveal style="--d:.22s">Denmark-based master craftsman Arturs Mazurs blends structural engineering with wood conservation to build and restore timber structures that stand the test of time.</p>
+          <span class="eyebrow hero-eyebrow" data-reveal><span class="tick"></span>Træhåndværk &amp; konservering — Sjælland, DK</span>
+          <h1 class="hero-title" data-reveal style="--d:.1s">Skaber og bevarer træarkitektur, skulptur og design.</h1>
+          <p class="hero-sub" data-reveal style="--d:.22s">Håndværksmester Arturs Mazurs kombinerer konstruktionsforståelse med trækonservering samt bygger og restaurerer trækonstruktioner, der holder i generationer.</p>
           <div class="hero-actions" data-reveal style="--d:.32s">
-            <a class="btn btn-primary" href="contact.html">Inquire About a Project <span class="btn-arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="services.html">View Services <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" href="contact.html">Forespørg om et projekt <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="services.html">Se ydelser <span class="btn-arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
+        <aside class="hero-film" data-reveal style="--d:.42s">
+          <div class="hero-film-frame">
+            <video data-ambient loop muted playsinline preload="metadata" src="videos/ameba_main_v2.mp4#t=0.1" aria-label="Procesfilm fra værkstedet">
+              <track kind="captions" src="videos/captions-da.vtt" srclang="da" label="Dansk" />
+            </video>
+          </div>
+          <div class="hero-film-controls">
+            <button class="hero-sound" type="button" data-play-toggle data-label-play="Afspil" data-label-pause="Pause" aria-label="Afspil eller sæt procesfilmen på pause"><span data-play-label>Pause</span></button>
+            <button class="hero-sound" type="button" data-sound-toggle aria-pressed="false" data-label-unmute="Lyd til" data-label-mute="Lyd fra" aria-label="Slå lyd til på procesfilmen"><span class="sdot" aria-hidden="true"></span><span data-sound-label>Lyd til</span></button>
+            <button class="hero-sound" type="button" data-cc-toggle aria-pressed="false" data-label-cc-on="Tekst til" data-label-cc-off="Tekst fra" aria-label="Slå undertekster til eller fra"><span data-cc-label>Tekst til</span></button>
+          </div>
+        </aside>
       </div>
       <div class="hero-scroll" aria-hidden="true"><span class="word">Scroll</span><span class="line"></span></div>
     </section>
@@ -58,18 +106,17 @@
     <section class="section" id="philosophy">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow"><span class="tick"></span>Philosophy</span>
+          <span class="eyebrow"><span class="tick"></span>Filosofi</span>
         </div>
         <div class="philosophy-grid">
-          <h2 class="section-title" data-reveal>Craftsmanship Over Shortcuts</h2>
+          <h2 class="section-title" data-reveal>Håndværk fremfor genveje</h2>
           <div class="philosophy-body">
-            <p class="lead" data-reveal>Since 2016, my approach to wood has been rooted in patience, structural integrity, and deep material knowledge.</p>
+            <p class="lead" data-reveal>Siden 2016 har min tilgang til træ været rodfæstet i tålmodighed, konstruktiv integritet og dyb materialeforståelse.</p>
           </div>
         </div>
-        <p class="pull-quote" data-reveal>“I don't rush.”<span class="by">Arturs Mazurs — on method</span></p>
+        <p class="pull-quote" data-reveal>“Jeg skynder mig ikke.”<span class="by">Arturs Mazurs om metode</span></p>
         <div class="philosophy-grid" style="margin-top: clamp(2rem,4vw,3.5rem)">
-          <div></div>
-          <p data-reveal style="color:var(--ink-2)">Every project is executed with focus on detail—matching historical materials, respecting age-old construction methods, and ensuring every element feels coherent and enduring.</p>
+          <p class="philosophy-note" data-reveal>Hvert projekt udføres med fokus på detaljen: historiske materialer forenes, gamle byggemetoder respekteres og hvert element sikrer sammenhæng og holdbarhed.</p>
         </div>
       </div>
     </section>
@@ -78,30 +125,30 @@
     <section class="page-head" id="about">
       <div class="container about-grid">
         <div class="about-intro">
-          <span class="eyebrow" data-reveal><span class="tick"></span>About</span>
-          <h2 class="page-title" data-reveal>The Material<br />and the <em>Method</em>.</h2>
+          <span class="eyebrow" data-reveal><span class="tick"></span>Om</span>
+          <h2 class="page-title" data-reveal>Materialet<br />og <em>metoden</em>.</h2>
           <ul class="meta-list" data-reveal>
-            <li><span>Name</span><strong>Arturs Mazurs</strong></li>
-            <li><span>Origin</span><strong>Latvia</strong></li>
-            <li><span>Based</span><strong>Denmark</strong></li>
-            <li><span>Working since</span><strong>2016</strong></li>
-            <li><span>Training</span><strong>Wood object conservation</strong></li>
+            <li><span>Navn</span><strong>Arturs Mazurs</strong></li>
+            <li><span>Oprindelse</span><strong>Letland</strong></li>
+            <li><span>Bosat</span><strong>Danmark</strong></li>
+            <li><span>Arbejdet siden</span><strong>2016</strong></li>
+            <li><span>Uddannelse</span><strong>Konservering af trægenstande</strong></li>
           </ul>
         </div>
       </div>
     </section>
     <section class="section about-body-section">
       <div class="container narrow">
-        <p class="lead" data-reveal>My name is Arturs Mazurs. Born in Latvia and based in Denmark, I am a craftsman and wood specialist with formal training in wood object conservation.</p>
-        <p data-reveal>Working with wood since 2016, my career has been defined by a deep fascination with how timber behaves across functionality and time. Having spent years building large-scale public sculptures and restoring historical elements, I view wood not just as a construction material, but as a living medium that requires respect, precision, and an understanding of its natural limits.</p>
-        <p data-reveal>I prefer to work deliberately. By diving deep into details of a project, I ensure that the final result isn't just beautiful today, but remains stable and functional for decades to come.</p>
+        <p class="lead" data-reveal>Mit navn er Arturs Mazurs. Jeg er født i Letland, bosat i Danmark og er håndværker og træspecialist med en uddannelse i konservering af trægenstande.</p>
+        <p data-reveal>Jeg har arbejdet med træ siden 2016, og min karriere har båret præg af en dyb fascination af, hvordan træ opfører sig gennem funktion og over tid. Efter mange års arbejde med store offentlige skulpturer og restaurering af historiske elementer ser jeg ikke træ som blot et byggemateriale, men som et levende medie, der kræver respekt, præcision og forståelse for dets naturlige grænser.</p>
+        <p data-reveal>Jeg foretrækker at gå velovervejet til værks. Ved at gå i dybden med projektets detaljer sikrer jeg, at resultatet ikke kun er æstetisk tiltalende i dag, men forbliver stabilt og funktionelt i årtier frem.</p>
         <div class="approach">
-          <span class="eyebrow" data-reveal><span class="tick"></span>The working principles</span>
+          <span class="eyebrow" data-reveal><span class="tick"></span>Arbejdsprincipper</span>
           <div class="approach-grid" data-reveal-list>
-            <div class="approach-item"><h3>Patience</h3><p>No rushing. The right result is found in the details, not the deadline.</p></div>
-            <div class="approach-item"><h3>Integrity</h3><p>Structural soundness first—every element earns its place in the whole.</p></div>
-            <div class="approach-item"><h3>Material</h3><p>Deep knowledge of species, age and behaviour guides each decision.</p></div>
-            <div class="approach-item"><h3>Permanence</h3><p>Built to remain stable and functional for decades to come.</p></div>
+            <div class="approach-item"><h3>Tålmodighed</h3><p>Intet hastværk. Det rigtige resultat findes i detaljerne, ikke i tidsfristen.</p></div>
+            <div class="approach-item"><h3>Integritet</h3><p>Konstruktiv lødighed først. Hvert element gør sig fortjent til sin plads i helheden.</p></div>
+            <div class="approach-item"><h3>Materiale</h3><p>Dyb viden om træsorter, alder og adfærd styrer hver beslutning.</p></div>
+            <div class="approach-item"><h3>Holdbarhed</h3><p>Bygget til at forblive stabilt og funktionelt i årtier frem.</p></div>
           </div>
         </div>
       </div>
@@ -110,44 +157,44 @@
     <!-- SERVICES -->
     <section class="page-head" id="services">
       <div class="container">
-        <span class="eyebrow" data-reveal><span class="tick"></span>Services</span>
-        <h2 class="page-title" data-reveal>Specialised timber work, executed with <em>precision</em>.</h2>
-        <p class="page-intro lead" data-reveal>Specialized wood services for businesses, expats, and intentional private clients across Sjælland and internationally.</p>
+        <span class="eyebrow" data-reveal><span class="tick"></span>Ydelser</span>
+        <h2 class="page-title" data-reveal>Specialiseret træarbejde udført med <em>præcision</em>.</h2>
+        <p class="page-intro lead" data-reveal>Specialiserede træydelser for virksomheder, internationale og bevidste private kunder på Sjælland og internationalt.</p>
       </div>
     </section>
-    <section class="service-band">
-      <video data-ambient loop muted playsinline preload="metadata" src="videos/clip_4.mp4#t=0.1"></video>
+    <section class="service-band" tabindex="0">
+      <video data-ambient loop muted playsinline preload="none" aria-hidden="true" src="videos/clip_4.mp4"></video>
       <div class="container">
         <div class="service-text" data-reveal>
-          <h2 class="service-title">Complex Timber Shaping &amp; Reconstruction</h2>
-          <p class="service-desc">Creating or replicating intricate, large-scale wood forms and structural elements. Specializing in bringing demanding artistic or architectural shapes to life with flawless execution.</p>
+          <h2 class="service-title">Kompleks træformning &amp; rekonstruktion</h2>
+          <p class="service-desc">Skaber eller genskaber komplekse træformer og konstruktive elementer på stor skala. Specialiseret i at føre krævende kunstneriske og arkitektoniske former ud i livet på fejlfri vis.</p>
         </div>
       </div>
     </section>
-    <section class="service-band">
-      <video data-ambient loop muted playsinline preload="metadata" src="videos/video_11_v1.mp4#t=0.1"></video>
+    <section class="service-band" tabindex="0">
+      <video data-ambient loop muted playsinline preload="none" aria-hidden="true" src="videos/video_11_v1.mp4"></video>
       <div class="container">
         <div class="service-text" data-reveal>
-          <h2 class="service-title">Wood Restoration &amp; Building Conservation</h2>
-          <p class="service-desc">Restoring the structural integrity and historical beauty of architectural elements and timber objects using specialized hand tools and traditional, non-destructive methods.</p>
+          <h2 class="service-title">Trærestaurering &amp; bygningskonservering</h2>
+          <p class="service-desc">Genopretter den konstruktive integritet og historiske skønhed i arkitektoniske elementer og trægenstande med specialiseret håndværktøj og traditionelle, nænsomme metoder.</p>
         </div>
       </div>
     </section>
-    <section class="service-band">
-      <video data-ambient loop muted playsinline preload="metadata" src="videos/ameba_6_v1.mp4#t=0.1"></video>
+    <section class="service-band" tabindex="0">
+      <video data-ambient loop muted playsinline preload="none" aria-hidden="true" src="videos/ameba_6_v1.mp4"></video>
       <div class="container">
         <div class="service-text" data-reveal>
-          <h2 class="service-title">Condition Diagnostics &amp; Planning</h2>
-          <p class="service-desc">Comprehensive technical research on timber structures. Includes wood species identification, condition mapping, and drafting professional conservation or structural restoration plans.</p>
+          <h2 class="service-title">Tilstandsdiagnostik &amp; planlægning</h2>
+          <p class="service-desc">Grundig teknisk undersøgelse af trækonstruktioner. Omfatter bestemmelse af træsorter, tilstandskortlægning og udarbejdelse af professionelle planer for konservering eller konstruktiv restaurering.</p>
         </div>
       </div>
     </section>
-    <section class="service-band">
-      <video data-ambient loop muted playsinline preload="metadata" src="videos/ameba_3_v1.mov#t=0.1"></video>
+    <section class="service-band" tabindex="0">
+      <video data-ambient loop muted playsinline preload="none" aria-hidden="true" src="videos/ameba_3_v1.mp4"></video>
       <div class="container">
         <div class="service-text" data-reveal>
           <h2 class="service-title">Design</h2>
-          <p class="service-desc">Developing practical, intellectual design solutions for unique timber projects, commercial spaces, and artistic installations.</p>
+          <p class="service-desc">Udvikler praktiske, gennemtænkte designløsninger til unikke træprojekter, erhvervslokaler og kunstneriske installationer.</p>
         </div>
       </div>
     </section>
@@ -155,49 +202,53 @@
     <!-- TRUST & EXPERIENCE -->
     <section class="section" id="collaborations">
       <div class="container">
+        <h2 class="visually-hidden">Udvalgte samarbejder</h2>
         <div class="section-head" data-reveal>
-          <span class="eyebrow"><span class="tick"></span>Selected Collaborations</span>
+          <span class="eyebrow"><span class="tick"></span>Udvalgte samarbejder</span>
         </div>
 
         <div class="collab-groups" data-reveal-list>
           <!-- Local Municipalities -->
           <div class="collab-group">
-            <h3 class="collab-group-title">Local Municipalities</h3>
-            <div class="collab-items">
-              <div class="collab-item-placeholder" style="animation-delay: 0s;"></div>
-              <div class="collab-item-placeholder" style="animation-delay: 3s;"></div>
-              <div class="collab-item-placeholder" style="animation-delay: 6s;"></div>
-            </div>
+            <h3 class="collab-group-title">Kommuner</h3>
+            <ul class="collab-names">
+              <li>Ishøj Kommune</li>
+              <li>Høje-Taastrup Kommune</li>
+              <li>Horsens Kommune</li>
+              <li>Rødovre Kommune</li>
+              <li>Vallensbæk Kommune</li>
+              <li>Albertslund Kommune</li>
+              <li>Hvidovre Kommune</li>
+            </ul>
           </div>
 
           <!-- Artists -->
           <div class="collab-group">
-            <h3 class="collab-group-title">Artists</h3>
-            <div class="collab-items">
-              <div class="collab-item-placeholder" style="animation-delay: 0s;"></div>
-              <div class="collab-item-placeholder" style="animation-delay: 3s;"></div>
-              <div class="collab-item-placeholder" style="animation-delay: 6s;"></div>
-            </div>
+            <h3 class="collab-group-title">Kunstnere</h3>
+            <ul class="collab-names">
+              <li>Thomas Dambo</li>
+              <li>Ida</li>
+            </ul>
           </div>
 
           <!-- Festivals & Venues -->
           <div class="collab-group">
-            <h3 class="collab-group-title">Festivals &amp; Venues</h3>
-            <div class="collab-items">
-              <div class="collab-item-placeholder" style="animation-delay: 0s;"></div>
-              <div class="collab-item-placeholder" style="animation-delay: 3s;"></div>
-              <div class="collab-item-placeholder" style="animation-delay: 6s;"></div>
-            </div>
+            <h3 class="collab-group-title">Festivaler &amp; spillesteder</h3>
+            <ul class="collab-names">
+              <li>Tomorrowland</li>
+              <li>Poolen</li>
+              <li>Copenhagen Music</li>
+            </ul>
           </div>
 
           <!-- Corporate Clients -->
           <div class="collab-group">
-            <h3 class="collab-group-title">Corporate Clients</h3>
-            <div class="collab-items">
-              <div class="collab-item-placeholder" style="animation-delay: 0s;"></div>
-              <div class="collab-item-placeholder" style="animation-delay: 3s;"></div>
-              <div class="collab-item-placeholder" style="animation-delay: 6s;"></div>
-            </div>
+            <h3 class="collab-group-title">Erhvervskunder</h3>
+            <ul class="collab-names">
+              <li>Movesgood</li>
+              <li>Bardrew</li>
+              <li>Bitte Kai Rand</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -207,14 +258,30 @@
     <section class="section" id="selected-work">
       <div class="container">
         <div class="section-head" data-reveal>
-          <span class="eyebrow"><span class="tick"></span>Selected Work</span>
+          <span class="eyebrow"><span class="tick"></span>Udvalgte arbejder</span>
         </div>
-        <h2 class="section-title" data-reveal>Pieces that speak for themselves</h2>
-        <p class="section-intro lead" data-reveal>Finished commissions and restorations — the work behind the names above.</p>
+        <h2 class="section-title" data-reveal>Værker der taler for sig selv</h2>
+        <p class="section-intro lead" data-reveal>Færdige bestillinger og restaureringer: arbejdet bag navnene overfor.</p>
         <div class="gallery" data-reveal-list>
-          <figure class="clip" style="aspect-ratio:4/5"><video data-ambient loop muted playsinline preload="metadata" src="videos/Face_timelapse.mp4#t=0.1"></video></figure>
-          <figure class="clip" style="aspect-ratio:4/5"><img src="images/bike.png" alt="Timber bicycle build" loading="lazy" /></figure>
-          <figure class="clip" style="aspect-ratio:4/5"><img src="images/instruments.png" alt="Hand instruments &amp; tools" loading="lazy" /></figure>
+          <figure class="clip" style="aspect-ratio:1"><video data-ambient loop muted playsinline preload="none" aria-hidden="true" src="videos/Face_timelapse.mp4"></video></figure>
+          <figure class="clip ba" style="aspect-ratio:1" data-ba>
+            <img class="ba-img" src="images/bike-after.png" alt="Antik cykel efter restaurering — sort lak og lyse dæk" loading="lazy" decoding="async" width="960" height="960" />
+            <img class="ba-img ba-img--top" src="images/bike-before.png" alt="Antik cykel før restaurering — patineret og uden dæk" loading="lazy" decoding="async" width="960" height="960" />
+            <span class="ba-divider" aria-hidden="true"><span class="ba-knob"></span></span>
+            <input class="ba-range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Skub for at sammenligne cyklen før og efter restaurering" />
+          </figure>
+          <figure class="clip ba" style="aspect-ratio:1" data-ba>
+            <img class="ba-img" src="images/chair-after.png" alt="Havebænk efter restaurering" loading="lazy" decoding="async" width="960" height="960" />
+            <img class="ba-img ba-img--top" src="images/chair-before.png" alt="Havebænk før restaurering" loading="lazy" decoding="async" width="960" height="960" />
+            <span class="ba-divider" aria-hidden="true"><span class="ba-knob"></span></span>
+            <input class="ba-range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Skub for at sammenligne bænken før og efter restaurering" />
+          </figure>
+          <figure class="clip ba" style="aspect-ratio:1" data-ba>
+            <img class="ba-img" src="images/tools-after.png" alt="Antik høvl efter konservering" loading="lazy" decoding="async" width="1080" height="1080" />
+            <img class="ba-img ba-img--top" src="images/tools-before.png" alt="Antik høvl før konservering, med opmålingsskala" loading="lazy" decoding="async" width="1080" height="1080" />
+            <span class="ba-divider" aria-hidden="true"><span class="ba-knob"></span></span>
+            <input class="ba-range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Skub for at sammenligne høvlen før og efter konservering" />
+          </figure>
         </div>
       </div>
     </section>
@@ -223,57 +290,60 @@
     <section class="cta-strip">
       <div class="cta-rings" data-rings aria-hidden="true"></div>
       <div class="container cta-inner">
-        <p class="eyebrow" data-reveal><span class="tick"></span>Next step</p>
-        <h2 data-reveal>Have a timber project in mind?</h2>
-        <p class="cta-sub" data-reveal>Tell me about the structure, the site, and the timeline. I respond personally within 24–48 business hours.</p>
-        <a class="btn btn-primary" href="contact.html" data-reveal>Inquire About a Project <span class="btn-arrow" aria-hidden="true">→</span></a>
+        <p class="eyebrow" data-reveal><span class="tick"></span>Næste skridt</p>
+        <h2 data-reveal>Har du et projekt i tankerne?</h2>
+        <p class="cta-sub" data-reveal>Fortæl mig om konstruktionen, stedet og tidsplanen. Jeg svarer personligt indenfor 24-48 timer på hverdage.</p>
+        <div data-reveal><a class="btn btn-primary" href="contact.html">Forespørg om et projekt <span class="btn-arrow" aria-hidden="true">→</span></a></div>
       </div>
     </section>
 
     <!-- CONTACT -->
     <section class="page-head" id="contact">
       <div class="container">
-        <span class="eyebrow" data-reveal><span class="tick"></span>Contact</span>
-        <h2 class="page-title" data-reveal>Let's Discuss Your <em>Project</em></h2>
-        <p class="page-intro lead" data-reveal>Based in Sjælland, available for regional and select international projects.</p>
+        <span class="eyebrow" data-reveal><span class="tick"></span>Kontakt</span>
+        <h2 class="page-title" data-reveal>Lad os tale om dit <em>projekt</em></h2>
+        <p class="page-intro lead" data-reveal>Baseret på Sjælland. Tilgængelig for regionale og udvalgte internationale projekter.</p>
       </div>
     </section>
     <section class="section section--plain">
       <div class="container contact-grid">
         <aside class="contact-details" data-reveal>
-          <h2 class="contact-h">Studio details</h2>
+          <h2 class="contact-h">Kontaktoplysninger</h2>
           <dl>
             <div>
-              <dt>Email</dt>
-              <dd><a href="mailto:studio@ameba.dk">studio@ameba.dk</a></dd>
+              <dt>E-mail</dt>
+              <dd><a href="mailto:info@ameba.dk">info@ameba.dk</a></dd>
             </div>
             <div>
-              <dt>Phone / WhatsApp Business</dt>
+              <dt>Telefon / WhatsApp Business</dt>
               <dd><a href="tel:+4530123456">+45 30 12 34 56</a></dd>
             </div>
             <div>
-              <dt>Business hours</dt>
-              <dd>Monday – Friday · 09:00 – 16:00<br /><span class="muted">Saturday &amp; Sunday — Closed</span></dd>
+              <dt>Åbningstider</dt>
+              <dd>Mandag – fredag · 09:00 – 16:00<br /><span class="muted">Lørdag &amp; søndag · Lukket</span></dd>
             </div>
           </dl>
           <div class="contact-rings" data-rings aria-hidden="true"></div>
         </aside>
-        <form class="contact-form" data-contact-form novalidate>
+        <form class="contact-form" action="mailto:info@ameba.dk" method="post" enctype="text/plain" data-contact-form>
           <div class="field">
-            <label for="name">Name</label>
-            <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
+            <label for="name">Navn</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Dit navn" required aria-describedby="name-msg" />
+            <p class="field-msg" id="name-msg" hidden>Skriv venligst dit navn.</p>
           </div>
           <div class="field">
-            <label for="contact">Email / Phone</label>
-            <input id="contact" name="contact" type="text" placeholder="How I can reach you" required />
+            <label for="contact-field">E-mail / telefon</label>
+            <input id="contact-field" name="contact" type="text" placeholder="Hvordan jeg kan kontakte dig" required aria-describedby="contact-msg" />
+            <p class="field-msg" id="contact-msg" hidden>Tilføj venligst en e-mailadresse eller et telefonnummer.</p>
           </div>
           <div class="field">
-            <label for="details">Project Details &amp; Location</label>
-            <textarea id="details" name="details" rows="6" placeholder="Tell me about the structure, the site, and the timeline." required></textarea>
+            <label for="details">Projektdetaljer &amp; sted</label>
+            <textarea id="details" name="details" rows="6" placeholder="Fortæl mig om konstruktionen, stedet og tidsplanen." required aria-describedby="details-msg"></textarea>
+            <p class="field-msg" id="details-msg" hidden>Beskriv kort projektet.</p>
           </div>
-          <button class="btn btn-primary" type="submit">Send Inquiry <span class="btn-arrow" aria-hidden="true">→</span></button>
-          <p class="form-note">Expect a response within 24–48 business hours.</p>
-          <p class="form-success" data-form-success hidden>Thank you — your enquiry has been noted. I'll be in touch within 24–48 business hours.</p>
+          <button class="btn btn-primary" type="submit">Send forespørgsel <span class="btn-arrow" aria-hidden="true">→</span></button>
+          <p class="form-note">Forvent svar indenfor 24-48 timer på hverdage.</p>
+          <p class="form-success" data-form-success aria-live="polite" hidden>Tak — dit e-mailprogram åbner med forespørgslen klar. Tryk send dér, så vender jeg tilbage indenfor 24-48 timer på hverdage.</p>
         </form>
       </div>
     </section>
@@ -282,40 +352,44 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img class="brand-logo brand-logo--footer" src="images/logo-black.png" alt="Ameba — Restaurering" />
-        <p class="footer-tag">Crafting and preserving timber architecture, sculpture, and design across Sjælland and internationally.</p>
+        <img class="brand-logo brand-logo--footer" src="images/logo-black.png" alt="Ameba — Restaurering" width="333" height="230" loading="lazy" decoding="async" />
+        <p class="footer-tag">Skaber og bevarer træarkitektur, skulptur og design på Sjælland og internationalt.</p>
       </div>
       <div class="footer-col">
-        <h4>Pages</h4>
+        <h4>Sider</h4>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="services.html">Services</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="index.html">Hjem</a></li>
+          <li><a href="services.html">Ydelser</a></li>
+          <li><a href="about.html">Om</a></li>
+          <li><a href="contact.html">Kontakt</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Studio</h4>
+        <h4>Studie</h4>
         <div class="stack">
-          <a href="mailto:studio@ameba.dk">studio@ameba.dk</a>
+          <a href="mailto:info@ameba.dk">info@ameba.dk</a>
           <a href="tel:+4530123456">+45 30 12 34 56</a>
-          <p class="muted">Mon–Fri · 09:00–16:00</p>
+          <p class="muted">Man–fre · 09:00–16:00</p>
         </div>
       </div>
       <div class="footer-col">
-        <h4>Where</h4>
+        <h4>Hvor</h4>
         <div class="stack">
-          <p>Sjælland, Denmark</p>
-          <p class="muted">Established 2016</p>
+          <p>Sjælland, Danmark</p>
+          <p class="muted">Etableret i 2016</p>
         </div>
       </div>
     </div>
     <div class="container footer-base">
       <span>© 2026 Ameba — Arturs Mazurs</span>
-      <span>Response within 24–48 business hours</span>
+      <span>Svar indenfor 24-48 timer på hverdage</span>
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
+    Bevægelse — <span class="state" aria-hidden="true"></span><span class="visually-hidden">slå baggrundsvideo til/fra</span>
+  </button>
+
+  <script src="main.js?v=20261022"></script>
 </body>
 </html>

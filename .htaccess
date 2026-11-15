@@ -1,0 +1,9 @@
+AddType text/vtt .vtt
+
+# HTML always revalidates, so visitors pick up new page versions immediately;
+# css/js are cache-busted with ?v= query strings in the markup.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

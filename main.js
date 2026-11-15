@@ -98,56 +98,60 @@
     });
   }
 
-  /* --------------------------------------------------- Contact form */
+  /* --------------------------------------------------- Contact form
+     No backend yet — a valid submit opens the visitor's email app with
+     the enquiry prepared (mailto:), then confirms what happened. */
   var form = document.querySelector("[data-contact-form]");
   if (form) {
     var success = form.querySelector("[data-form-success]");
-    var whatsappLink = document.getElementById("whatsapp-link");
-    var contactMethodInputs = form.querySelectorAll("input[name='contact-method']");
 
-    // Toggle WhatsApp link visibility
-    contactMethodInputs.forEach(function(input) {
-      input.addEventListener("change", function() {
-        if (this.value === "whatsapp") {
-          whatsappLink.style.display = "block";
-          document.getElementById("submit-btn").style.display = "none";
-        } else {
-          whatsappLink.style.display = "none";
-          document.getElementById("submit-btn").style.display = "inline-block";
-        }
-      });
-    });
+    var setFieldState = function (field, isValid) {
+      field.classList.toggle("field-error", !isValid);
+      field.setAttribute("aria-invalid", isValid ? "false" : "true");
+      var msg = document.getElementById(field.getAttribute("aria-describedby") || "");
+      if (msg) msg.hidden = isValid;
+    };
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var valid = true;
+      var firstInvalid = null;
       var fields = form.querySelectorAll("input[required], textarea[required]");
       for (var f = 0; f < fields.length; f++) {
-        if (!fields[f].value.trim()) {
-          fields[f].classList.add("field-error");
+        var ok = !!fields[f].value.trim();
+        setFieldState(fields[f], ok);
+        if (!ok) {
           valid = false;
-        } else {
-          fields[f].classList.remove("field-error");
+          if (!firstInvalid) firstInvalid = fields[f];
         }
       }
-      if (!valid) return;
-      // Check contact method selection
-      var contactMethod = form.querySelector("input[name='contact-method']:checked").value;
-      if (contactMethod === "whatsapp") {
-        // If WhatsApp selected, just show the link
-        window.location.href = "https://wa.me/4591442988";
+      if (!valid) {
+        if (firstInvalid) firstInvalid.focus();
         return;
       }
-      // For email, submit form to Formspree
+
+      var name = form.querySelector("#name").value.trim();
+      var contact = form.querySelector("#contact-field").value.trim();
+      var details = form.querySelector("#details").value.trim();
+      var isDa = (document.documentElement.lang || "").toLowerCase().indexOf("da") === 0;
+      var subject = (isDa ? "Projektforespørgsel — " : "Project enquiry — ") + name;
+      var body = (isDa ? "Navn: " : "Name: ") + name +
+        "\n" + (isDa ? "Kontakt: " : "Contact: ") + contact + "\n\n" + details;
+
       if (success) {
         success.hidden = false;
-        success.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+        requestAnimationFrame(function () { success.classList.add("is-in"); });
+        success.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
       }
-      form.submit();
+      try {
+        window.location.href = "mailto:info@ameba.dk" +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(body);
+      } catch (err) { /* external protocol blocked — the address is shown on the page */ }
     });
     form.addEventListener("input", function (e) {
       if (e.target.classList.contains("field-error") && e.target.value.trim()) {
-        e.target.classList.remove("field-error");
+        setFieldState(e.target, true);
       }
     });
   }
@@ -157,17 +161,35 @@
      away — atmosphere, not catalogue. Held on its first frame for
      reduced-motion users. No controls, no captions. */
   var clips = document.querySelectorAll("video[data-ambient]");
+  var motionPaused = sessionStorage.getItem("ameba-motion") === "off";
   if (clips.length) {
+    var markLoaded = function (video) { video.classList.add("is-loaded"); };
     for (var v = 0; v < clips.length; v++) {
       clips[v].muted = true;
       clips[v].playsInline = true;
       clips[v].setAttribute("playsinline", "");
+      // fade in once the first frame exists — no black flash
+      if (clips[v].readyState >= 2) markLoaded(clips[v]);
+      else clips[v].addEventListener("loadeddata", function () { markLoaded(this); });
     }
     var playClip = function (video) {
+      if (motionPaused) return;
+      if (video.hasAttribute("data-user-paused")) return;
       var p = video.play();
       if (p && p.catch) p.catch(function () {});
     };
     if (!reduce) {
+      // a play() started before the media is ready can be aborted by the
+      // pending #t=0.1 seek (the hero runs two copies of the same file) —
+      // once data arrives, restart any in-view clip that was left paused
+      var healClip = function (video) {
+        if (video.closest("[data-home-bg]")) return;
+        var r = video.getBoundingClientRect();
+        if (video.paused && r.bottom > 0 && r.top < window.innerHeight) playClip(video);
+      };
+      for (var hc = 0; hc < clips.length; hc++) {
+        clips[hc].addEventListener("loadeddata", function () { healClip(this); });
+      }
       if ("IntersectionObserver" in window) {
         var clipIO = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
@@ -175,11 +197,64 @@
             else entry.target.pause();
           });
         }, { threshold: 0.25 });
-        for (var c2 = 0; c2 < clips.length; c2++) clipIO.observe(clips[c2]);
+        for (var c2 = 0; c2 < clips.length; c2++) {
+          // the fixed home background is driven by syncHomeBg, not viewport entry
+          if (!clips[c2].closest("[data-home-bg]")) clipIO.observe(clips[c2]);
+        }
       } else {
         for (var c3 = 0; c3 < clips.length; c3++) playClip(clips[c3]);
       }
+    } else {
+      // reduced motion: still reveal the poster frame
+      for (var c4 = 0; c4 < clips.length; c4++) {
+        if (clips[c4].preload === "none") clips[c4].preload = "metadata";
+      }
     }
+  }
+
+  /* ------------------------------------------- Before / after comparisons
+     The invisible range input drives the wipe — pointer drag and arrow
+     keys both work; --ba is the revealed share of the "before" photo. */
+  var comparisons = document.querySelectorAll("[data-ba]");
+  for (var b = 0; b < comparisons.length; b++) {
+    (function (fig) {
+      var range = fig.querySelector(".ba-range");
+      if (!range) return;
+      var apply = function () { fig.style.setProperty("--ba", range.value + "%"); };
+      range.addEventListener("input", apply);
+      apply();
+    })(comparisons[b]);
+  }
+
+  /* ---------------------------------------------- Motion toggle (WCAG 2.2.2)
+     One control halts and resumes every ambient clip; the choice
+     persists for the visit. */
+  var motionToggle = document.querySelector("[data-motion-toggle]");
+  if (motionToggle) {
+    var applyMotion = function () {
+      motionToggle.setAttribute("aria-pressed", motionPaused ? "true" : "false");
+      for (var m = 0; m < clips.length; m++) {
+        if (motionPaused) clips[m].pause();
+      }
+      if (!motionPaused) window.dispatchEvent(new Event("scroll"));
+    };
+    if (motionPaused) applyMotion();
+    motionToggle.addEventListener("click", function () {
+      motionPaused = !motionPaused;
+      sessionStorage.setItem("ameba-motion", motionPaused ? "off" : "on");
+      applyMotion();
+      if (!motionPaused) {
+        // resume whatever is currently in view (home-bg is handled by syncHomeBg)
+        for (var m2 = 0; m2 < clips.length; m2++) {
+          if (clips[m2].closest("[data-home-bg]")) continue;
+          var r = clips[m2].getBoundingClientRect();
+          if (r.bottom > 0 && r.top < window.innerHeight) {
+            var p2 = clips[m2].play();
+            if (p2 && p2.catch) p2.catch(function () {});
+          }
+        }
+      }
+    });
   }
 
   /* The About fixed background video (.about-bg) needs no JS: it sits behind
@@ -190,6 +265,7 @@
      About range; released before the Services section. */
   var homeBg = document.querySelector("[data-home-bg]");
   if (homeBg) {
+    var homeBgVideo = homeBg.querySelector("video");
     var startEl = document.querySelector(".pull-quote") || document.getElementById("philosophy");
     var servSec = document.getElementById("services");
     var syncHomeBg = function () {
@@ -199,9 +275,96 @@
       var on = startEl.getBoundingClientRect().top < vh * 0.6 &&
                servSec.getBoundingClientRect().top > vh * 0.45;
       homeBg.classList.toggle("is-on", on);
+      // don't decode video frames while the layer is invisible
+      if (homeBgVideo && !reduce) {
+        if (on && !motionPaused) {
+          if (homeBgVideo.paused) {
+            var hp = homeBgVideo.play();
+            if (hp && hp.catch) hp.catch(function () {});
+          }
+        } else if (!homeBgVideo.paused) {
+          homeBgVideo.pause();
+        }
+      }
     };
     syncHomeBg();
     window.addEventListener("scroll", syncHomeBg, { passive: true });
     window.addEventListener("resize", syncHomeBg, { passive: true });
+  }
+
+  // Hero film card — play/pause + sound controls. The card autoplays muted
+  // like every ambient clip; pausing/unmuting here runs in a user gesture.
+  // A manual pause sets data-user-paused so the ambient observer and the
+  // loadeddata heal don't restart the film behind the visitor's back.
+  var filmCards = document.querySelectorAll(".hero-film");
+  for (var ff = 0; ff < filmCards.length; ff++) {
+    (function (frame) {
+      var film = frame.querySelector(".hero-film-frame video");
+      if (!film) return;
+      var playBtn = frame.querySelector("[data-play-toggle]");
+      var soundBtn = frame.querySelector("[data-sound-toggle]");
+      if (playBtn) {
+        var playLabel = playBtn.querySelector("[data-play-label]");
+        var syncPlayLabel = function () {
+          if (playLabel) {
+            playLabel.textContent = film.paused
+              ? playBtn.getAttribute("data-label-play")
+              : playBtn.getAttribute("data-label-pause");
+          }
+        };
+        playBtn.addEventListener("click", function () {
+          if (film.paused) {
+            film.removeAttribute("data-user-paused");
+            var pp = film.play();
+            if (pp && pp.catch) pp.catch(function () {});
+          } else {
+            film.setAttribute("data-user-paused", "1");
+            film.pause();
+          }
+        });
+        // labels follow the element's real state, so an off-screen auto-pause
+        // can't leave the button saying the opposite of what the film does
+        film.addEventListener("play", syncPlayLabel);
+        film.addEventListener("pause", syncPlayLabel);
+        syncPlayLabel();
+      }
+      var ccBtn = frame.querySelector("[data-cc-toggle]");
+      if (ccBtn && film.textTracks && film.textTracks.length) {
+        var ccTrack = film.textTracks[0];
+        ccTrack.mode = "hidden";
+        var ccLabel = ccBtn.querySelector("[data-cc-label]");
+        ccBtn.addEventListener("click", function () {
+          var ccOn = ccTrack.mode !== "showing";
+          ccTrack.mode = ccOn ? "showing" : "hidden";
+          ccBtn.setAttribute("aria-pressed", ccOn ? "true" : "false");
+          if (ccLabel) {
+            ccLabel.textContent = ccOn
+              ? ccBtn.getAttribute("data-label-cc-off")
+              : ccBtn.getAttribute("data-label-cc-on");
+          }
+        });
+      }
+      if (soundBtn) {
+        var soundLabel = soundBtn.querySelector("[data-sound-label]");
+        soundBtn.addEventListener("click", function () {
+          film.muted = !film.muted;
+          if (!film.muted) {
+            film.volume = 1;
+            if (film.paused) {
+              film.removeAttribute("data-user-paused");
+              var sp = film.play();
+              if (sp && sp.catch) sp.catch(function () {});
+            }
+          }
+          soundBtn.classList.toggle("is-on", !film.muted);
+          soundBtn.setAttribute("aria-pressed", film.muted ? "false" : "true");
+          if (soundLabel) {
+            soundLabel.textContent = film.muted
+              ? soundBtn.getAttribute("data-label-unmute")
+              : soundBtn.getAttribute("data-label-mute");
+          }
+        });
+      }
+    })(filmCards[ff]);
   }
 })();
