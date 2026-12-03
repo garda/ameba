@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..560&family=Hanken+Grotesk:wght@300..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <meta name="theme-color" content="#F4EEE3" />
   <link rel="icon" href="images/favicon.png" type="image/png" />
-  <link rel="stylesheet" href="styles.css?v=20261022" />
+  <link rel="stylesheet" href="styles.css?v=20261203" />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -52,11 +52,11 @@
           <dl>
             <div>
               <dt>Email</dt>
-              <dd><a href="mailto:info@ameba.dk">info@ameba.dk</a></dd>
+              <dd><a class="eml" href="en-contact.html" data-eu="info" data-ed="ameba.dk" rel="nofollow"><span>info</span><span class="eml-at"></span><span>ameba.dk</span></a></dd>
             </div>
             <div>
               <dt>Phone / WhatsApp Business</dt>
-              <dd><a href="tel:+4530123456">+45 30 12 34 56</a></dd>
+              <dd><a href="tel:+4591442988">+45 91 44 29 88</a></dd>
             </div>
             <div>
               <dt>Business hours</dt>
@@ -66,7 +66,7 @@
           <div class="contact-rings" data-rings aria-hidden="true"></div>
         </aside>
 
-        <form class="contact-form" method="POST" action="https://formspree.io/f/xlgylyek" data-contact-form novalidate>
+        <form class="contact-form" method="post" data-contact-form data-fs="xlgylyek" novalidate>
           <div class="field">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required />
@@ -84,7 +84,7 @@
             <div style="display:flex; gap:2rem; margin-bottom:1rem;">
               <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
                 <input type="radio" name="contact-method" value="email" checked required style="cursor:pointer;" />
-                <span>Email to info@ameba.dk</span>
+                <span>Email to <span class="eml-text" data-eu="info" data-ed="ameba.dk"><span>info</span><span class="eml-at"></span><span>ameba.dk</span></span></span>
               </label>
               <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
                 <input type="radio" name="contact-method" value="whatsapp" required style="cursor:pointer;" />
@@ -95,9 +95,15 @@
           <div id="whatsapp-link" style="display:none; margin-bottom:1.5rem;">
             <a href="https://wa.me/4591442988" class="btn btn-ghost" style="display:inline-block; text-decoration:none;">Chat on WhatsApp <span class="btn-arrow" aria-hidden="true">→</span></a>
           </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="hp-gotcha">Leave this field empty</label>
+            <input id="hp-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+          </div>
           <button class="btn btn-primary" type="submit" id="submit-btn">Send Inquiry <span class="btn-arrow" aria-hidden="true">→</span></button>
           <p class="form-note">Expect a response within 24-48 hours on business days.</p>
-          <p class="form-success" data-form-success hidden>Thank you — your enquiry has been noted. I'll be in touch within 24–48 business hours.</p>
+          <p class="form-error" data-form-error role="alert" hidden data-msg-fail="The message could not be sent. Please try again in a moment, or write directly by email or WhatsApp." data-msg-links="Please remove the links from your message and try again."></p>
+          <noscript><p class="form-note">This form needs JavaScript. Please use email or WhatsApp instead.</p></noscript>
+          <p class="form-success" data-form-success aria-live="polite" hidden>Thank you — your enquiry has been noted. I'll be in touch within 24–48 business hours.</p>
         </form>
       </div>
     </section>
@@ -121,8 +127,8 @@
       <div class="footer-col">
         <h4>Studio</h4>
         <div class="stack">
-          <a href="mailto:info@ameba.dk">info@ameba.dk</a>
-          <a href="tel:+4530123456">+45 30 12 34 56</a>
+          <a class="eml" href="en-contact.html" data-eu="info" data-ed="ameba.dk" rel="nofollow"><span>info</span><span class="eml-at"></span><span>ameba.dk</span></a>
+          <a href="tel:+4591442988">+45 91 44 29 88</a>
           <p class="muted">Mon–Fri · 09:00–16:00</p>
         </div>
       </div>
@@ -140,6 +146,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20261022"></script>
+  <script src="main.js?v=20261203"></script>
 </body>
 </html>

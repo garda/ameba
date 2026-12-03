@@ -832,3 +832,16 @@ video::cue {
   font-family: "Hanken Grotesk", "Helvetica Neue", sans-serif;
   font-size: 0.92rem; line-height: 1.4;
 }
+
+/* ============ SPAM SHIELDS ============
+   Honeypot field: kept off-screen rather than display:none, which bots skip.
+   Email "@": drawn by CSS, so the address never appears as one string in the
+   page source (main.js puts the real text in place on first interaction). */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.eml-at::before { content: "\0040"; }
+.form-error {
+  font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em;
+  color: var(--clay); padding: 0.9rem 1.1rem; border: 1px solid var(--clay);
+}
+.form-error[hidden] { display: none; }
+.contact-form .btn[disabled] { opacity: 0.55; cursor: progress; }

@@ -98,12 +98,53 @@
     });
   }
 
+  /* ------------------------------------------------ Email address shield
+     Harvesting bots read page source for "name@domain" strings and mailto:
+     links. The address is therefore never written out whole — not in the
+     HTML and not in this file: it is drawn from two data attributes (the @
+     comes from CSS), and the real text + mailto: link are only put in
+     place after a genuine visitor interaction. */
+  var AT = String.fromCharCode(64);
+  var MAILTO = ["mai", "lto"].join("") + ":";
+  var shieldAddress = function (el) {
+    return el.getAttribute("data-eu") + AT + el.getAttribute("data-ed");
+  };
+  var shielded = document.querySelectorAll("a.eml, .eml-text");
+  if (shielded.length) {
+    var armEvents = ["pointerdown", "pointermove", "touchstart", "keydown", "scroll", "focusin"];
+    var armed = false;
+    var armAddresses = function () {
+      if (armed) return;
+      armed = true;
+      for (var s = 0; s < shielded.length; s++) {
+        var addr = shieldAddress(shielded[s]);
+        shielded[s].textContent = addr;
+        if (shielded[s].tagName === "A") shielded[s].setAttribute("href", MAILTO + addr);
+      }
+      for (var a = 0; a < armEvents.length; a++) {
+        window.removeEventListener(armEvents[a], armAddresses, true);
+      }
+    };
+    for (var ae = 0; ae < armEvents.length; ae++) {
+      window.addEventListener(armEvents[ae], armAddresses, { capture: true, passive: true });
+    }
+  }
+
   /* --------------------------------------------------- Contact form
-     No backend yet — a valid submit opens the visitor's email app with
-     the enquiry prepared (mailto:), then confirms what happened. */
+     Two variants share this handler. A form carrying data-fs posts the
+     enquiry to the form backend; one without it opens the visitor's email
+     app with the enquiry prepared. Neither the backend URL nor the address
+     is in the markup, so bots that don't run scripts find nothing to post
+     to. Spam gates before anything is sent: a hidden honeypot field, a
+     human-pace check, and a cap on links in the message. */
   var form = document.querySelector("[data-contact-form]");
   if (form) {
     var success = form.querySelector("[data-form-success]");
+    var failure = form.querySelector("[data-form-error]");
+    var honeypot = form.querySelector(".hp-field input");
+    var submitBtn = form.querySelector("button[type='submit']");
+    var backendId = form.getAttribute("data-fs");
+    var isDa = (document.documentElement.lang || "").toLowerCase().indexOf("da") === 0;
 
     var setFieldState = function (field, isValid) {
       field.classList.toggle("field-error", !isValid);
@@ -111,6 +152,52 @@
       var msg = document.getElementById(field.getAttribute("aria-describedby") || "");
       if (msg) msg.hidden = isValid;
     };
+    var showSuccess = function () {
+      if (failure) failure.hidden = true;
+      if (!success) return;
+      success.hidden = false;
+      requestAnimationFrame(function () { success.classList.add("is-in"); });
+      success.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+    };
+    var showFailure = function (key) {
+      if (!failure) return;
+      failure.textContent = failure.getAttribute(key) || "";
+      failure.hidden = false;
+      failure.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+    };
+
+    // a person focuses or types in a field before sending; a script that
+    // fills the values directly and submits at once never does
+    var touchedAt = 0;
+    var markTouched = function () { if (!touchedAt) touchedAt = Date.now(); };
+    form.addEventListener("focusin", markTouched);
+    form.addEventListener("pointerdown", markTouched);
+    form.addEventListener("input", markTouched);
+
+    // "E-mail" sends the form; "WhatsApp" swaps the send button for a chat
+    // link that carries over whatever was already typed
+    var methods = form.querySelectorAll("input[name='contact-method']");
+    var chatBlock = document.getElementById("whatsapp-link");
+    var chatLink = chatBlock ? chatBlock.querySelector("a") : null;
+    if (methods.length && chatBlock) {
+      var syncMethod = function () {
+        var viaChat = false;
+        for (var m = 0; m < methods.length; m++) {
+          if (methods[m].checked && methods[m].value === "whatsapp") viaChat = true;
+        }
+        chatBlock.style.display = viaChat ? "block" : "none";
+        if (submitBtn) submitBtn.style.display = viaChat ? "none" : "";
+      };
+      for (var mm = 0; mm < methods.length; mm++) methods[mm].addEventListener("change", syncMethod);
+      syncMethod();
+      if (chatLink) {
+        var chatBase = chatLink.getAttribute("href");
+        chatLink.addEventListener("click", function () {
+          var typed = form.querySelector("[name='details']").value.trim();
+          chatLink.setAttribute("href", typed ? chatBase + "?text=" + encodeURIComponent(typed) : chatBase);
+        });
+      }
+    }
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -130,24 +217,61 @@
         return;
       }
 
-      var name = form.querySelector("#name").value.trim();
-      var contact = form.querySelector("#contact-field").value.trim();
-      var details = form.querySelector("#details").value.trim();
-      var isDa = (document.documentElement.lang || "").toLowerCase().indexOf("da") === 0;
-      var subject = (isDa ? "Projektforespørgsel — " : "Project enquiry — ") + name;
-      var body = (isDa ? "Navn: " : "Name: ") + name +
-        "\n" + (isDa ? "Kontakt: " : "Contact: ") + contact + "\n\n" + details;
+      var name = form.querySelector("[name='name']").value.trim();
+      var contact = form.querySelector("[name='contact']").value.trim();
+      var details = form.querySelector("[name='details']").value.trim();
+      var subject = (isDa ? "Projektforespørgsel: " : "Project enquiry: ") + name;
 
-      if (success) {
-        success.hidden = false;
-        requestAnimationFrame(function () { success.classList.add("is-in"); });
-        success.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+      // --- spam gates ---
+      // honeypot filled: only a bot sees that field. Answer as if it worked.
+      if (honeypot && honeypot.value !== "") { showSuccess(); return; }
+      // sent without touching a field, or faster than anyone can type
+      if (!touchedAt || Date.now() - touchedAt < 2500) return;
+
+      if (!backendId || !window.fetch || !window.FormData) {
+        // email-app variant
+        var body = (isDa ? "Navn: " : "Name: ") + name +
+          "\n" + (isDa ? "Kontakt: " : "Contact: ") + contact + "\n\n" + details;
+        showSuccess();
+        try {
+          window.location.href = MAILTO + shieldAddress(form) +
+            "?subject=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(body);
+        } catch (err) { /* external protocol blocked — the address is shown on the page */ }
+        return;
       }
-      try {
-        window.location.href = "mailto:info@ameba.dk" +
-          "?subject=" + encodeURIComponent(subject) +
-          "&body=" + encodeURIComponent(body);
-      } catch (err) { /* external protocol blocked — the address is shown on the page */ }
+
+      // link spam: a real enquiry rarely carries more than a couple of links
+      if ((details.match(/https?:\/\/|www\./gi) || []).length > 2) {
+        showFailure("data-msg-links");
+        return;
+      }
+
+      var data = new FormData(form);
+      data.append("_subject", subject);
+      // lets a reply go straight to the visitor when they left an address
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) data.append("_replyto", contact);
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute("aria-busy", "true"); }
+      var done = function () {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute("aria-busy"); }
+      };
+      window.fetch("https://" + ["formspree", "io"].join(".") + "/f/" + backendId, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" }
+      }).then(function (res) {
+        done();
+        if (res.ok) {
+          form.reset();
+          touchedAt = 0;
+          showSuccess();
+        } else {
+          showFailure("data-msg-fail");
+        }
+      }).catch(function () {
+        done();
+        showFailure("data-msg-fail");
+      });
     });
     form.addEventListener("input", function (e) {
       if (e.target.classList.contains("field-error") && e.target.value.trim()) {
